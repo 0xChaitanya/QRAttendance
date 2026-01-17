@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Something Went Wrong</title>
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont,
+                         "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: #f7f9fb;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .container {
+            margin-top: 10vh;
+            background: #ffffff;
+            padding: 2.5rem 1.75rem;
+            max-width: 420px;
+            width: 90%;
+            text-align: center;
+            border-radius: 16px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+            animation: fadeIn 0.5s ease;
+        }
+
+        h1 {
+            font-size: 1.55rem;
+            letter-spacing: 0.14em;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            color: #1f2937;
+        }
+
+        .status {
+            font-size: 1.2rem;
+            margin-bottom: 1.2rem;
+            line-height: 1.6;
+            color: #b91c1c;
+            font-weight: 500;
+        }
+
+        .message {
+            font-size: 0.95rem;
+            color: #6b7280;
+            line-height: 1.55;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>RA-DHA-SWA-AA-MI</h1>
+
+        <div class="status">
+            Something went wrong ❌
+        </div>
+
+        <div class="message">
+            We were unable to complete your request at this time.<br>
+            This could be due to a temporary system issue.
+            <br><br>
+            Please contact the administrator if the problem persists.
+        </div>
+    </div>
+
+</body>
+</html>

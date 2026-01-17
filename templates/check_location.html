@@ -1,0 +1,107 @@
+</html>
+<head>
+    <style>
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa, #e4ecf5);
+    height: 100vh;
+  }
+
+  .location-message {
+    position: fixed;
+    top: 12%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    padding: 16px 22px;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    text-align: center;
+    max-width: 90%;
+    animation: fadeIn 0.6s ease;
+  }
+
+  .location-message p {
+    margin: 0;
+    font-size: 1rem;
+    color: #2c3e50;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translate(-50%, -10px);
+    }
+    to {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  }
+</style>
+</head>
+
+</body>
+  <div class="location-message">
+    <p>Checking your location to continue. This will only take a moment.</p>
+  </div>
+<script>
+    function getLocation() {
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(sendPositionToServer, showError);
+        } else {
+            document.getElementById("status").innerHTML = "Geolocation is not supported by this browser.";
+        }
+    }
+
+    function sendPositionToServer(position) {
+        const latitude = position.coords.latitude;
+        const longitude = position.coords.longitude;
+
+        // Send the coordinates to the Flask server using a form
+        const form = document.createElement("form");
+        form.method = "POST";
+        form.action = "/location"; // Flask route to handle location data
+
+        const latInput = document.createElement("input");
+        latInput.type = "hidden";
+        latInput.name = "latitude";
+        latInput.value = latitude;
+        form.appendChild(latInput);
+
+        const lonInput = document.createElement("input");
+        lonInput.type = "hidden";
+        lonInput.name = "longitude";
+        lonInput.value = longitude;
+        form.appendChild(lonInput);
+
+        document.body.appendChild(form);
+        form.submit(); // Automatically submit the form
+    }
+
+    function showError(error) {
+        switch (error.code) {
+            case error.PERMISSION_DENIED:
+                document.getElementById("status").innerHTML = "User denied the request for Geolocation."
+                break;
+            case error.POSITION_UNAVAILABLE:
+                document.getElementById("status").innerHTML = "Location information is unavailable."
+                break;
+            case error.TIMEOUT:
+                document.getElementById("status").innerHTML = "The request to get user location timed out."
+                break;
+            case error.UNKNOWN_ERROR:
+                document.getElementById("status").innerHTML = "An unknown error occurred."
+                break;
+        }
+    }
+
+    // Call getLocation when the page loads
+    window.onload = getLocation;
+</script>
+
+</body>
+
+</html>
